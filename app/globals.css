@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* Helpers */
+.container {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+.btn {
+  @apply inline-flex items-center justify-center rounded-2xl px-5 py-3 font-medium shadow transition hover:-translate-y-0.5;
+}
+.btn-ghost {
+  @apply bg-white text-slate-900 border border-slate-200 hover:bg-slate-50;
+}
+.section-title {
+  @apply text-3xl md:text-4xl font-bold tracking-tight;
+}
+.section-subtitle {
+  @apply mt-3 text-lg text-slate-600;
+}
