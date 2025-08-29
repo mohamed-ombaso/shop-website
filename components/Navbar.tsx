@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { ShoppingCart, Heart } from "lucide-react"; // added Heart icon
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -16,22 +17,46 @@ export default function Navbar() {
 
         {/* Desktop Menu */}
         <nav className="hidden items-center gap-6 md:flex">
-          <Link href="/" className="text-sm text-slate-700 hover:text-slate-900">Shop</Link>
-          <Link href="/shipping" className="text-sm text-slate-700 hover:text-slate-900">Shipping</Link>
-          <Link href="/dashboard" className="text-sm text-slate-700 hover:text-slate-900">My Account</Link>
-          <Link href="/cart" className="text-sm text-slate-700 hover:text-slate-900">Cart</Link>
+          <Link href="/" className="text-sm text-slate-700 hover:text-slate-900">
+            Shop
+          </Link>
+          <Link href="/shipping" className="text-sm text-slate-700 hover:text-slate-900">
+            Shipping
+          </Link>
+          <Link href="/dashboard" className="text-sm text-slate-700 hover:text-slate-900">
+            My Account
+          </Link>
         </nav>
 
-        {/* Auth Buttons */}
-        <div className="hidden items-center gap-3 md:flex">
-          <Link href="/signin" className="text-sm text-slate-700 hover:text-slate-900">Sign in</Link>
-          <Link href="/signup" className="btn bg-blue-600 text-white hover:bg-blue-700 text-sm">Sign up</Link>
+        {/* Right Side: Favorites + Cart + Auth Button */}
+        <div className="hidden items-center gap-5 md:flex">
+          {/* Favorites Icon */}
+          <Link href="/favorites" className="relative">
+            <Heart className="w-6 h-6 text-slate-700 hover:text-red-500" />
+          </Link>
+
+          {/* Cart Icon */}
+          <Link href="/cart" className="relative">
+            <ShoppingCart className="w-6 h-6 text-slate-700 hover:text-blue-600" />
+            {/* Optional cart badge */}
+            <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1">
+              2
+            </span>
+          </Link>
+
+          {/* Single Auth Button */}
+          <Link
+            href="/login"
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm transition"
+          >
+            Sign in / Sign up
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
         <button
           className="md:hidden"
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
           <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -44,13 +69,38 @@ export default function Navbar() {
       {open && (
         <div className="border-t border-slate-100 bg-white md:hidden">
           <div className="container py-4 space-y-3">
-            <Link href="/" className="block text-slate-700">Shop</Link>
-            <Link href="/shipping" className="block text-slate-700">Shipping</Link>
-            <Link href="/dashboard" className="block text-slate-700">My Account</Link>
-            <Link href="/cart" className="block text-slate-700">Cart</Link>
-            <div className="pt-2 flex gap-3">
-              <Link href="/signin" className="btn btn-ghost text-sm">Sign in</Link>
-              <Link href="/signup" className="btn bg-blue-600 text-white hover:bg-blue-700 text-sm">Sign up</Link>
+            <Link href="/" className="block text-slate-700">
+              Shop
+            </Link>
+            <Link href="/shipping" className="block text-slate-700">
+              Shipping
+            </Link>
+            <Link href="/dashboard" className="block text-slate-700">
+              My Account
+            </Link>
+
+            {/* Favorites + Cart + Auth in Mobile */}
+            <div className="flex items-center justify-between pt-3 gap-5">
+              {/* Favorites */}
+              <Link href="/favorites" className="relative">
+                <Heart className="w-6 h-6 text-slate-700 hover:text-red-500" />
+              </Link>
+
+              {/* Cart */}
+              <Link href="/cart" className="relative">
+                <ShoppingCart className="w-6 h-6 text-slate-700 hover:text-blue-600" />
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1">
+                  2
+                </span>
+              </Link>
+
+              {/* Auth */}
+              <Link
+                href="/login"
+                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm transition"
+              >
+                Sign in / Sign up
+              </Link>
             </div>
           </div>
         </div>
